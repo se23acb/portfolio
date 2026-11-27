@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Automation Solutions | Workflow & CRM Expert</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1f2937; background: #f8fafc; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: #0f172a; color: white; padding: 60px 0 40px; text-align: center; }
+    header h1 { font-size: 2.5rem; margin-bottom: 12px; letter-spacing: -0.5px; }
+    header p { font-size: 1.125rem; color: #cbd5e1; }
+    .tagline { color: #38bdf8; font-weight: 600; margin-top: 8px; }
+    nav { position: sticky; top: 0; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); z-index: 100; }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 32px; padding: 14px 0; }
+    nav a { color: white; text-decoration: none; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9; transition: opacity 0.2s; }
+    nav a:hover { opacity: 1; color: #38bdf8; }
+    section { padding: 80px 0; }
+    h2 { font-size: 1.75rem; margin-bottom: 32px; text-align: center; color: #0f172a; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .service-card { background: white; padding: 32px 24px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: transform 0.2s, box-shadow 0.2s; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    .service-card h3 { font-size: 1.25rem; margin-bottom: 12px; color: #0f172a; }
+    .service-card p { color: #64748b; font-size: 0.95rem; }
+    .service-card .icon { font-size: 2rem; margin-bottom: 16px; display: inline-block; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .project-card { background: white; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.2s; }
+    .project-card:hover { transform: translateY(-4px); }
+    .project-thumb { height: 180px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: #64748b; font-weight: 600; font-size: 0.9rem; }
+    .project-info { padding: 20px; }
+    .project-info h3 { font-size: 1.125rem; margin-bottom: 8px; color: #0f172a; }
+    .project-info p { font-size: 0.9rem; color: #64748b; margin-bottom: 16px; }
+    .project-links { display: flex; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: opacity 0.2s; }
+    .btn-primary { background: #0f172a; color: white; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; color: #0f172a; border: 2px solid #0f172a; }
+    .btn-outline:hover { background: #0f172a; color: white; }
+    .contact { background: #0f172a; color: white; text-align: center; }
+    .contact h2 { color: #f8fafc; }
+    .contact p { color: #94a3b8; margin-bottom: 32px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; max-width: 700px; margin: 0 auto; }
+    .contact-card { background: rgba(255,255,255,0.05); padding: 32px 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+    .contact-card h3 { font-size: 1.125rem; margin-bottom: 12px; color: #f8fafc; }
+    .contact-card p, .contact-card a { color: #94a3b8; text-decoration: none; font-size: 0.95rem; line-height: 1.6; }
+    .contact-card a:hover { color: #38bdf8; }
+    .fiverr-badge { display: inline-block; margin-top: 16px; padding: 8px 16px; background: #1db173; color: white; border-radius: 6px; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+    .fiverr-badge:hover { opacity: 0.9; }
+    footer { background: #f1f5f9; padding: 40px 0; text-align: center; color: #64748b; font-size: 0.9rem; border-top: 1px solid #e2e8f0; }
+    @media (max-width: 640px) { header h1 { font-size: 1.75rem; } header { padding: 40px 0 24px; } section { padding: 56px 0; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Automation Solutions</h1>
+    <p>I build n8n, Make, and Zapier workflows that save you time and grow your business.</p>
+    <div class="tagline">CRM • Lead Capture • Data Sync • Business Process Automation</div>
+  </header>
+
+  <section id="services">
+    <div class="container">
+      <h2>What I Build</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="icon">🤖</span>
+          <h3>Workflow Automation</h3>
+          <p>n8n, Make, and Zapier automations that connect your apps and eliminate manual work.</p>
+        </div>
+        <div class="service-card">
+          <span class="icon">📊</span>
+          <h3>CRM Integration</h3>
+          <p>Connect HubSpot, Salesforce, Airtable, or Pipedrive to your lead sources and email tools.</p>
+        </div>
+        <div class="service-card">
+          <span class="icon">📧</span>
+          <h3>Lead Capture Systems</h3>
+          <p>Web forms → CRM → email sequences. Never miss a new customer inquiry again.</p>
+        </div>
+        <div class="service-card">
+          <span class="icon">🔄</span>
+          <h3>Data Sync</h3>
+          <p>Keep your spreadsheets, databases, and apps in sync automatically, 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <h2>Selected Work</h2>
+      <div class="portfolio-grid">
+        <div class="project-card">
+          <div class="project-thumb">Web Lead → Airtable CRM</div>
+          <div class="project-info">
+            <h3>Lead Capture Pipeline</h3>
+            <p>Website form submits lead data to Airtable, sends Slack alert, and triggers welcome email.</p>
+            <div class="project-links">
+              <a href="#" class="btn btn-outline">View Case</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb">HubSpot + Gmail Sync</div>
+          <div class="project-info">
+            <h3>CRM Email Logger</h3>
+            <p>Automatically logs client emails from Gmail into HubSpot contact records.</p>
+            <div class="project-links">
+              <a href="#" class="btn btn-outline">View Case</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb">Shopify → Order Sheet</div>
+          <div class="project-info">
+            <h3>E-commerce Order Tracker</h3>
+            <p>New Shopify orders are added to Google Sheets and notify the fulfillment team via Discord.</p>
+            <div class="project-links">
+              <a href="#" class="btn btn-outline">View Case</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Let's Automate Your Business</h2>
+      <p>Have a repetitive task eating your time? Let's build a workflow that handles it for you.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Hire me on Fiverr</h3>
+          <p>Check out my automation gigs and place an order directly.</p>
+          <a href="https://www.fiverr.com/YOUR_USERNAME" target="_blank" class="fiverr-badge">View My Fiverr Profile</a>
+        </div>
+        <div class="contact-card">
+          <h3>Email</h3>
+          <p><a href="mailto:yourname@example.com">yourname@example.com</a></p>
+        </div>
+        <div class="contact-card">
+          <h3>Response Time</h3>
+          <p>I usually reply within 24 hours. Include your budget and what you want to automate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Your Name. Built for automation clients.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scrolling for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
