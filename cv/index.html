@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solomon Ellis — CV & Portfolio</title>
+<meta name="description" content="CV and portfolio of Solomon Ellis — Computer Networks, Systems Security and Cybersecurity.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='66' font-size='46' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'>SE</text></svg>">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f7f9;
+    --text: #17181c;
+    --muted: #5b6070;
+    --accent: #2563eb;
+    --accent-soft: #eaf1ff;
+    --border: #e3e5ea;
+    --radius: 14px;
+    --max: 880px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --text: #eceef2;
+      --muted: #9aa1b2;
+      --accent: #6ea8ff;
+      --accent-soft: #16233b;
+      --border: #262b36;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .brand { font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .nav-links { display: flex; gap: 20px; font-size: 0.92rem; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 680px) { .nav-links { display: none; } }
+
+  /* Hero */
+  .hero { padding: 72px 0 48px; }
+  .avatar {
+    width: 92px; height: 92px; border-radius: 50%;
+    background: var(--accent-soft); border: 1px solid var(--border);
+    display: grid; place-items: center;
+    font-size: 1.8rem; font-weight: 700; color: var(--accent);
+    margin-bottom: 22px; overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1; letter-spacing: -0.035em; margin: 0 0 10px;
+  }
+  .hero .role { font-size: 1.12rem; color: var(--muted); margin: 0 0 18px; }
+  .hero .bio { max-width: 62ch; margin: 0 0 24px; }
+  .availability {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.84rem; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 13px; margin-bottom: 18px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px;
+    font-weight: 600; font-size: 0.93rem;
+    border: 1px solid var(--border); color: var(--text);
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0b1220; } }
+
+  /* Sections */
+  section { padding: 44px 0; border-top: 1px solid var(--border); }
+  h2 {
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--muted); margin: 0 0 22px; font-weight: 700;
+  }
+  h3 { margin: 0 0 4px; font-size: 1.03rem; letter-spacing: -0.01em; }
+  .meta { color: var(--muted); font-size: 0.88rem; }
+  p { margin: 0 0 12px; }
+
+  /* Timeline */
+  .item { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 18px 0; }
+  .item + .item { border-top: 1px dashed var(--border); }
+  .item .when { color: var(--muted); font-size: 0.86rem; padding-top: 2px; }
+  .item ul { margin: 8px 0 0; padding-left: 18px; }
+  .item li { margin-bottom: 4px; }
+  @media (max-width: 620px) {
+    .item { grid-template-columns: 1fr; gap: 2px; }
+  }
+
+  /* Skills */
+  .skill-group { margin-bottom: 16px; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip {
+    padding: 5px 12px; border-radius: 999px; font-size: 0.85rem;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  }
+  .chip.sec { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, var(--border)); }
+
+  /* Projects */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column; padding: 20px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); transition: border-color .12s ease, transform .12s ease;
+  }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+  .card p { color: var(--muted); font-size: 0.92rem; margin: 6px 0 14px; }
+  .card .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 0.76rem; color: var(--accent); font-weight: 600; }
+  .card .more { font-size: 0.82rem; font-weight: 600; margin-top: 10px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 40px; color: var(--muted); font-size: 0.86rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  @media print {
+    header, .actions, footer, .availability { display: none; }
+    body { background: #fff; color: #000; }
+    section { border-top-color: #ddd; padding: 20px 0; }
+    .hero { padding: 0 0 20px; }
+    .card, .chip { border-color: #ddd; background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Solomon Ellis</a>
+    <nav class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="avatar">
+      <!-- To use a photo: replace this whole div's contents with <img src="avatar.jpg" alt="Solomon Ellis"> -->
+      SE
+    </div>
+    <div class="availability"><span class="dot"></span>Open to cybersecurity &amp; network roles</div>
+    <h1>Solomon Ellis</h1>
+    <p class="role">MSc Computer Networks &amp; Systems Security · Cybersecurity · Networking</p>
+    <p class="bio">
+      MSc graduate in Computer Networks and Systems Security with hands-on experience in
+      penetration testing, SIEM monitoring, secure network architecture, and IT operations.
+      I build secure systems, investigate alerts, and turn complex infrastructure problems
+      into reliable, documented solutions.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:el.solo63@outlook.com">Email me</a>
+      <a class="btn" href="https://github.com/se23acb" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/solomon-ellis-89b848216" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Solomon_Ellis_IT_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="item">
+      <div class="when">Sep 2026 — Present</div>
+      <div>
+        <h3>Cybersecurity — Penetration Testing &amp; SOC Operations</h3>
+        <p class="meta">Independent / Lab Projects · Remote</p>
+        <ul>
+          <li>Conducted web application and network penetration testing against intentionally vulnerable lab targets, covering reconnaissance, enumeration, exploitation, privilege escalation, and reporting.</li>
+          <li>Deployed and operated a Wazuh-based SIEM to monitor endpoints and network logs, triage alerts, and map detections to the MITRE ATT&amp;CK framework.</li>
+          <li>Produced structured findings reports with severity ratings and remediation guidance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Apr 2026 — Jun 2026</div>
+      <div>
+        <h3>Data Science &amp; Automations · Cape Neto Solutions</h3>
+        <p class="meta">Remote</p>
+        <ul>
+          <li>Analysed audience and content performance metrics to design a revenue optimisation model.</li>
+          <li>Realised a 20% bottleneck reduction and increased digital asset profitability by 15% through data-driven automation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Jul 2021 — Jan 2024</div>
+      <div>
+        <h3>Data &amp; Service Reliability · Frontier Oil Service Station</h3>
+        <p class="meta">Ghana</p>
+        <ul>
+          <li>Maintained and ensured optimal health of business-critical equipment for 24/7 operational uptime.</li>
+          <li>Optimised data management processes, enabling real-time reporting, visualisation, and operational efficiency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Oct 2020 — Jul 2021</div>
+      <div>
+        <h3>IT Support · Ghana Ports and Harbours Authority</h3>
+        <p class="meta">Ghana</p>
+        <ul>
+          <li>Maintained daily logistics of imported goods cleared through the port terminal.</li>
+          <li>Resolved hardware and connectivity issues for terminal operations to ensure availability of critical logistics systems.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <h2>Selected Projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Penetration Testing Lab</h3>
+        <p>End-to-end offensive security assessments against isolated lab targets — recon, vulnerability discovery, exploitation, privilege escalation, and remediation-focused reporting.</p>
+        <div class="tags"><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">OWASP Top 10</span></div>
+      </article>
+
+      <article class="card">
+        <h3>SIEM Operations with Wazuh</h3>
+        <p>Deployed a SIEM stack to centralise endpoint and network telemetry, build detection rules, triage alerts, and monitor a simulated attack surface in real time.</p>
+        <div class="tags"><span class="tag">Wazuh</span><span class="tag">Linux</span><span class="tag">Log Analysis</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Docker</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Site-to-Site IPSec VPN Architecture</h3>
+        <p>Securely bridged isolated layer 3 broadcast domains using StrongSwan, configured Linux routing tables and virtual dummy interfaces to simulate corporate LANs, and monitored traffic with Wireshark.</p>
+        <div class="tags"><span class="tag">StrongSwan</span><span class="tag">IPSec</span><span class="tag">Linux</span><span class="tag">Wireshark</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Secure SD-WAN Infrastructure</h3>
+        <p>Implemented transport-mode ESP to isolate and encrypt network control traffic across specific host interfaces for Mininet switches and the SDN controller.</p>
+        <div class="tags"><span class="tag">SDN</span><span class="tag">Mininet</span><span class="tag">IPSec</span><span class="tag">Networking</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Secured Client–Server Logger</h3>
+        <p>Engineered an end-to-end secured logging pipeline using tunnel-mode encryption and custom Python sockets to transmit client payloads with atomic server-side log updates.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Sockets</span><span class="tag">Encryption</span><span class="tag">Logging</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <h2>Skills</h2>
+
+    <div class="skill-group">
+      <div class="skill-label">Cybersecurity</div>
+      <div class="chips">
+        <span class="chip sec">Penetration Testing</span>
+        <span class="chip sec">SIEM / SOC Operations</span>
+        <span class="chip sec">Wazuh</span>
+        <span class="chip sec">Wireshark</span>
+        <span class="chip sec">Nmap</span>
+        <span class="chip sec">Burp Suite</span>
+        <span class="chip sec">Metasploit</span>
+        <span class="chip sec">IPSec / VPN</span>
+        <span class="chip sec">MITRE ATT&amp;CK</span>
+        <span class="chip sec">Vulnerability Assessment</span>
+        <span class="chip sec">Linux Hardening</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-label">Languages</div>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">C</span><span class="chip">Bash</span>
+        <span class="chip">Swift</span><span class="chip">R</span><span class="chip">LaTeX</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-label">Web &amp; Automation</div>
+      <div class="chips">
+        <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+        <span class="chip">Apache</span><span class="chip">Nginx</span><span class="chip">n8n</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-label">Tools &amp; Platforms</div>
+      <div class="chips">
+        <span class="chip">Docker</span><span class="chip">Git</span><span class="chip">VirtualBox</span>
+        <span class="chip">MySQL</span><span class="chip">Excel</span><span class="chip">Xcode</span>
+        <span class="chip">Visual Studio</span><span class="chip">RStudio</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-label">Operating Systems</div>
+      <div class="chips">
+        <span class="chip">Linux</span><span class="chip">Unix</span><span class="chip">Windows</span>
+        <span class="chip">macOS</span><span class="chip">Android</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="item">
+      <div class="when">Feb 2026</div>
+      <div>
+        <h3>MSc Computer Networks and Systems Security</h3>
+        <p class="meta">University of Hertfordshire · Hatfield, UK · Distinction</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">May 2021</div>
+      <div>
+        <h3>BSc Computer Engineering</h3>
+        <p class="meta">Kwame Nkrumah University of Science and Technology · Kumasi, Ghana · Second-Class</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      Based in Potters Bar, UK. Open to cybersecurity, SOC, network engineering, and
+      IT operations roles.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:el.solo63@outlook.com">el.solo63@outlook.com</a>
+      <a class="btn" href="https://github.com/se23acb" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/solomon-ellis-89b848216" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>© <span id="year"></span> Solomon Ellis</span>
+    <span>Built with plain HTML &amp; CSS</span>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
